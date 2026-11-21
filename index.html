@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="style.css?v=553">   <!-- (?v=: bump it with every website update, so no visitor gets an old copy of a file with the new page) -->
+<link rel="stylesheet" href="style.css?v=598">   <!-- (?v=: bump it with every website update, so no visitor gets an old copy of a file with the new page) -->
 </head>
 <body>
 <!-- Spinfall Legends' landing page (redone Oct 28). Plain HTML, CSS and a little JavaScript, no build step: upload this folder to any static host
@@ -226,8 +226,8 @@
   <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popName"><i class="pop-grab"></i><button class="pop-x" id="popX" aria-label="Close">&times;</button><div class="pop-body" id="popBody"></div></div>
 </div>
 
-<script src="data.js?v=553"></script>
-<script src="news.js?v=553"></script>
+<script src="data.js?v=598"></script>
+<script src="news.js?v=598"></script>
 <script>
 // the content sections, filled from the game's own lists (data.js)
 const $ = id => document.getElementById(id);
@@ -302,7 +302,7 @@ function heroCard(k) {
 }
 function weaponCard(k) {
   const w = by(GAME.weapons, k), x = I.w[k];
-  const ROWS = [[x.t1.shot ? "Melee" : "Damage", "dmg"], ...(x.t1.shot ? [["Shot" + (x.knives ? " ×3" : ""), "shot"]] : []), ["Spin", "spin"], ...(x.t1.reach ? [["Reach", "reach"]] : [])];
+  const ROWS = [[x.t1.shot ? "Melee" : "Damage", "dmg"], ...(x.t1.shot ? [["Shot" + (x.knives ? " ×3" : ""), "shot"]] : []), ["Spin", "spin"], ...(x.t1.reach ? [["Size", "reach"]] : [])];
   const tiers = table(TIER_H, ROWS.map(([lab, f]) => [lab, x.t1[f], x.t2[f], x.t3[f]])) + (x.tiers.length ? list(x.tiers.map((t, i) => ["T" + (i + 1), t])) : "");
   const rl = ROWS.find(([, f]) => f === x.rst) || ROWS[0], reds = table(RED4, [gains([rl[0], ...["t3", "r1", "r2", "red"].map(c => x[c][rl[1]])])]);
   return { art: `<span class="part wpn-art r-${w.rar}"><img src="img/w_${k}.webp" alt=""></span>`, name: w.name, chips: chip(RAR[w.rar] + " weapon", "r-" + w.rar),
