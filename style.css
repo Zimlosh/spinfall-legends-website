@@ -597,3 +597,131 @@ section[id], .sec[id] { scroll-margin-top: 76px; }
   .topbar { overflow: hidden; }
   .topbar::after { content: ""; position: absolute; right: 0; top: 0; bottom: 6px; width: 46px; pointer-events: none; background: linear-gradient(90deg, rgba(122, 72, 37, 0), #6a3d1f 80%); }
 }
+
+/* ===== THE FLAT LOOK (Dec 6) =====
+   The game's art is flat now (Jake's style, in the whole game since v665): flat colour shapes, no outline round a word, no soft blurred shadow, no
+   shine or fade on a button or a panel; a card sits on a flat lip of darker colour, like the game's own panels. These rules come LAST and win over
+   the older ones above (which stay, so the layout is untouched). The gentle fades BETWEEN sections stay (Jake, Oct 28: "abrupt colour changes"). */
+/* words: no outlines, no shadows under them */
+h2 .num, .counts b, .inghead h3 .num { -webkit-text-stroke: 0; }
+.soon h2, .gift h3, .gift-kick, .tb-nav a { text-shadow: none; }
+/* pictures: nothing blurred under them (heroes and bosses keep their flat oval, like in a fight) */
+.hero-logo, .wpn img, .tier .ball, .petface, .petw, .board, .wantedcard .ball, .brewer, .cauldron, .potrow img, .relic img, .gift-face, .wpn-art img, .relic-art img, .pot-art img,
+.gift-wpn img, .tb-logo img, .cm .ball, .cm-w, .post-art img, .beyond img, .amb-spark i { filter: none; }
+/* cards: a flat lip, never a blur */
+.shot, .tog-shot { box-shadow: 0 0 0 5px var(--cream), 0 0 0 9px var(--rim), 0 17px 0 rgba(40, 22, 10, .13); }
+.shots .shot.play { box-shadow: 0 0 0 5px var(--cream), 0 0 0 9px var(--gold-2), 0 19px 0 rgba(40, 22, 10, .16); }
+.howv { box-shadow: 0 0 0 5px var(--cream), 0 0 0 9px var(--rim), 0 17px 0 rgba(40, 22, 10, .13); }
+.land { box-shadow: 0 0 0 4px var(--cream), 0 0 0 7px var(--rim), 0 14px 0 rgba(40, 22, 10, .13); }
+.soon-face { box-shadow: 0 0 0 5px #fff, 0 13px 0 rgba(10, 40, 80, .22); }
+.gift { box-shadow: 0 9px 0 rgba(10, 40, 80, .16); }
+.pop-bg { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(26, 14, 6, .72); }
+.pop-card { box-shadow: inset 0 0 0 4px var(--rim), 0 12px 0 rgba(30, 14, 4, .3); }
+/* captions on a picture: a flat dark plate, no see-through blur and no fade */
+.shot figcaption { background: #2b170c; backdrop-filter: none; }
+.tog-tag, .shot-play { background: #2b170c; }
+.land figcaption { padding: 10px 12px 12px; background: #2b170c; }
+/* the header and footer: flat wood, the lit link a flat gold tile, the gift link a flat green one (the game's own buttons) */
+.topbar { background: #6b3e22; box-shadow: inset 0 -5px 0 #4e2a13; }
+.tb-nav a.on { background: #ffd04f; box-shadow: inset 0 -3px 0 #d99a1c; }
+.tb-nav a.tb-gift { background: #4fae43; box-shadow: inset 0 -3px 0 #3a8a33; }
+.foot { background: #4e2a13; }
+/* Garrick's gift: flat tiles, a flat green COPY, no shine sweeping over the code */
+.gift-code { background: #fff3d2; }
+.gift-code::after { display: none; }
+.gc-tiles i { background: #4e2a13; box-shadow: 0 3px 0 #2b170c; }
+.gift-code button { background: #4fae43; box-shadow: 0 3px 0 #2f7a2a; }
+.gift-code button:active { box-shadow: 0 1px 0 #2f7a2a; }
+/* the news picture's backing, the glow behind a boss group, the Rift's and the sky's soft lights: flat */
+.post-art { background: #f4e1b2; } .post.t-soon .post-art { background: #bfe0fa; }
+.grp { background: none; }
+.rift { background: linear-gradient(#3a2163, #23123d); }
+.soon { background: linear-gradient(#6ab9f2, #3b8fdc); }
+.amb-ember i { background: #ffb347; box-shadow: none; }
+.amb-bubble i { background: rgba(190, 150, 230, .3); }
+/* a fight card is a video now (tools/site/clips.js): the same shape as its still */
+.shot video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 640px) {
+  .shot, .tog-shot { box-shadow: 0 0 0 4px var(--cream), 0 0 0 7px var(--rim), 0 12px 0 rgba(40, 22, 10, .13); }
+  .shots .shot.play { box-shadow: 0 0 0 4px var(--cream), 0 0 0 7px var(--gold-2), 0 12px 0 rgba(40, 22, 10, .16); }
+}
+@media (max-width: 960px) { .topbar::after { background: linear-gradient(90deg, rgba(107, 62, 34, 0), #6b3e22 80%); bottom: 5px; } }
+/* the news with ONE post (Dec 6, Jake: only the event games): a single wide card in the middle, its words on top, the event games in a row under them */
+.newsgrid.one { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.post.wide .post-in { padding: 22px 28px 26px; }
+.post.wide h3 { font-size: 32px; }
+.post.wide .post-in > p:last-of-type { margin: 0; font-size: 18px; color: var(--ink-2); }
+.evrow { --n: 7; --g: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); margin-top: 22px; }   /* (a short last row sits in the middle) */
+.evg { margin: 0; width: calc((100% - var(--g) * (var(--n) - 1)) / var(--n)); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px; border-radius: 18px; background: #f4e1b2; }
+.evg img { width: 100%; max-width: 86px; aspect-ratio: 1; object-fit: contain; }
+.evg figcaption { font-family: var(--display); font-size: 15px; line-height: 1.1; text-align: center; color: var(--ink); }
+@media (max-width: 760px) { .evrow { --n: 4; } .post.wide .post-in { padding: 18px 18px 20px; } .post.wide h3 { font-size: 27px; } .post.wide .post-in > p:last-of-type { font-size: 16px; } }
+@media (max-width: 420px) { .evrow { --g: 8px; } .evg { padding: 10px 3px 9px; border-radius: 16px; } .evg figcaption { font-size: 13px; } }
+/* the banner's new flat painting (Dec 6): the sky above it is the painting's own pale blue */
+.hero-art { background: #94c5e2; }
+/* ===== THE AUDIT (Dec 6, Jake: "make sure everything looks really good") ===== */
+/* the hero wall: a tall hat, antlers or a halo never covers the name of the hero above it */
+.facewall { row-gap: 38px; }
+@media (max-width: 640px) { .facewall { row-gap: 28px; } }
+/* the Terms and Privacy pages on a phone: all four links fit beside the logo (before, "Home" slid out of sight behind it and could not be reached) */
+@media (max-width: 640px) { .legalpage .tb-nav { justify-content: flex-start; padding-right: 6px; } .legalpage .tb-nav a { font-size: 15px; padding: 6px 7px; } .legalpage .topbar::after { display: none; } }
+
+/* ===== THE POLISH (Dec 6, later; Jake: "when the screen is scrunched, stuff isn't balanced well ... the top header currently clips at the top ... the layout of
+   the 3 videos ... I just want it to be a bit polished"), and the new parts: the camp's stations, the guild cards, the pets with all their weapons ===== */
+/* the big logo never slides under the top bar: it stood only 11 to 20 px below the bar on a narrow window, and its bob lifts it 8 */
+.hero-logo { top: max(4%, 34px); }
+@media (max-width: 640px) { .hero-logo { top: 28px; } .hero-art { padding-top: calc(27vw + 12px); } }
+/* the three fight videos stand side by side on every window wider than a phone (between 641 and 960 they fell to two and one, the third alone on the left) */
+@media (min-width: 641px) and (max-width: 960px) {
+  .shots { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .shots .shot figcaption { left: 8px; right: 8px; bottom: 8px; padding: 9px 11px 10px; font-size: 13.5px; line-height: 1.3; } .shots .shot figcaption b { font-size: 17px; }
+  .shots .shot.play { transform: translateY(-8px) scale(1.03); }
+  /* a last row is centred, never left alone on the left: the ten lands in rows of three */
+  .lands { display: flex; flex-wrap: wrap; justify-content: center; } .lands > * { flex: 0 0 calc((100% - 36px) / 3); }
+  /* the Brew Station when it stacks: its hint centred like everything round it, the Brew Master closer to his title */
+  .split-copy .hint.left { margin-left: auto; margin-right: auto; }
+  .brew { padding-top: 60px; } .brewart { height: 250px; }
+}
+@media (max-width: 640px) { .brew { padding-top: 34px; } }
+/* the pets: the game's own picture of each, with all its weapons */
+.petrow { gap: 30px 4px; max-width: 1100px; margin: 0 auto; }
+.pet { width: 178px; gap: 6px; }
+.petart { width: 100%; height: 132px; }
+.petfull { position: absolute; left: 50%; top: 50%; width: 232px; height: 232px; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
+.pet figcaption { position: relative; z-index: 1; font-size: 17px; }
+.pet-art .petfull { width: 168px; height: 168px; }
+.pabn { margin-left: 4px; padding: 2px 9px; border-radius: 9px; background: #efe0bf; font-size: 17px; }
+@media (max-width: 960px) { .petrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 0; max-width: 720px; } .pet { width: auto; } .petfull { width: 206px; height: 206px; } .petart { height: 120px; } }
+@media (max-width: 640px) {
+  .petrow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; padding: 0 12px; }
+  .petart { height: 104px; } .petfull { width: 164px; height: 164px; } .pet figcaption { font-size: 14px; }
+  .pet-art .petfull { width: 150px; height: 150px; }
+}
+/* THE CAMP'S STATIONS: a face, a name, what they do; four across, two on a phone; the last row centred */
+.camp { background: #eedcf3; padding-top: 30px; }
+.brew:has(+ .camp) { padding-bottom: 50px; }
+.stations { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1080px; margin: 0 auto; }
+.station { margin: 0; flex: 0 0 calc((100% - 54px) / 4); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 14px 18px; border-radius: 24px; background: var(--cream); box-shadow: 0 0 0 3px #e6cfe9, 0 8px 0 rgba(90, 50, 110, .12); text-align: center; }
+.station img { width: 112px; height: 112px; object-fit: contain; }
+.station figcaption { font-size: 16px; line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
+.station figcaption b { display: block; margin-bottom: 4px; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; color: var(--ink); }
+@media (max-width: 960px) { .station { flex-basis: calc((100% - 36px) / 3); } }
+@media (max-width: 640px) { .camp { padding-top: 14px; } .stations { gap: 10px; } .station { flex-basis: calc((100% - 10px) / 2); padding: 14px 10px 13px; gap: 8px; border-radius: 20px; } .station img { width: 84px; height: 84px; } .station figcaption { font-size: 14px; } .station figcaption b { font-size: 18px; } }
+/* THE GUILD SECTION: six cards under the guild boss shot, three across, two on a narrow window, one on a phone */
+.tog-copy .sub.left { margin-bottom: 0; }
+.gcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+.gcard { margin: 0; display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 22px; background: var(--cream); box-shadow: 0 0 0 3px #ecdab5, 0 8px 0 rgba(40, 22, 10, .1); }
+.gcard img { flex: none; width: 76px; height: 76px; object-fit: contain; }
+.gcard figcaption { font-size: 16px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.gcard figcaption b { display: block; margin-bottom: 3px; font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.15; color: var(--ink); }
+.fair { max-width: 760px; margin: 30px auto 0; padding: 14px 22px; border-radius: 20px; background: #e9f6df; box-shadow: inset 0 0 0 3px #bfe0a8; text-align: center; font-size: 17px; color: #37602a; }
+.fair b { font-family: var(--display); font-weight: 400; font-size: 19px; color: #2f6d1f; }
+@media (max-width: 960px) { .gcards { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; } .tog-copy .sub.left { text-align: center; margin-left: auto; margin-right: auto; } }
+@media (max-width: 640px) { .gcards { grid-template-columns: 1fr; gap: 10px; margin-top: 26px; } .gcard { padding: 12px 14px; gap: 12px; border-radius: 18px; } .gcard img { width: 60px; height: 60px; } .gcard figcaption { font-size: 14.5px; } .gcard figcaption b { font-size: 18px; } .fair { font-size: 15px; margin-top: 22px; padding: 12px 16px; } .fair b { font-size: 17px; } }
+/* the guild section when it stacks: the title first like every other section, then the guild boss shot at a sensible size (it filled a whole screen) */
+@media (max-width: 960px) { .tog { gap: 24px; } .tog-copy { order: -1; } .tog-shot { width: 100%; max-width: 520px; margin: 0 auto; } }
+/* the top bar with twelve links: on a mid-size window the row was wider than the bar and, being centred, lost its first link off the left and the Gift code
+   button off the right. The links get smaller as the window does, and a row that still cannot fit starts from the left (it slides) */
+@media (min-width: 961px) { .tb-nav { justify-content: safe center; } }
+@media (min-width: 961px) and (max-width: 1290px) { .tb-nav a { font-size: 17px; padding: 7px 10px; } }
+@media (min-width: 961px) and (max-width: 1120px) { .tb-nav { gap: 2px; } .tb-nav a { font-size: 15.5px; padding: 6px 8px; } .tb-nav a.tb-gift { margin-left: 4px; } }
