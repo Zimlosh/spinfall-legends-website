@@ -5,5 +5,5 @@
 // (Dec 6, Jake: "get rid of all the news. The only new thing on the news that I want you to put is the addition of the new event games.")
 const NEWS = [
   { date: "Dec 6, 2026", tag: "update", title: "Event games are here", events: true,
-    text: "Seven small games now take turns in the camp, a new one every day: drop goblins down the pegs, grow a wyvern round its nest, break into a pharaoh's vault, slice the undead, solve a royal garden puzzle, squish creatures in a witch's cauldron and match the faces of the grove. Beat the day's scores for event points, then spend them at the trader, who sells heroes and weapons found nowhere else." },
+    text: "Four small games take turns in the camp, a new one every day: grow a wyvern round its nest, slice the undead in the Haunted Barrows, squish creatures in a witch's cauldron and match the faces of the Glowing Grove. Beat the day's scores for event points, then spend them at the trader, who sells heroes, weapons and a pet found nowhere else." },   // (Dec 30: four games now; it said seven)
 ];
